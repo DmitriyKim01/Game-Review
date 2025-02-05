@@ -121,7 +121,7 @@ nodemon ./bin/www
 ```
 
 
-## Screenshots
+## Preview
 
 ### Home page
 
