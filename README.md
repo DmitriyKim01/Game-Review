@@ -1,93 +1,171 @@
 # Game Review
 
 
+Project Subject: Analysing the correlation between a game's review and its sales in multiple continents.
 
-## Getting started
+![GameReviewUI](./screenshots/welcome.png)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Description: The app will initially display a welcome screen and allows users to search for a specific Game's details and reviews. It will be accompanied with a chart displaying their sales. The Reviews of the game will be shown below as it will be lazy loaded. 
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Missing Files
 
-## Add your files
+Unfortunately, due to academic integrity reasons, I am not allowed to show the source code of the project until 2026.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## Features React Application
+
+- Navigation:
+    - Start Screen
+    - Game details screen
+
+- Combination of 2 datasets: Video Game Sales + MetaCritics
+- Searching for a game
+- Filtering games by (title, developer, genre, platform, page limit)
+- Custom made pagination component
+- Validating for the XSS injection 
+- Displaying details of the game
+- Displaying Reviews of a specific game (lazy loaded)
+- Displaying the average score/rating of the game as a Star Chart.
+
+## Features Express Server
+
+- Connect Node and MongoDB server
+- Create a seeding script that can populate database from json file
+- Cache the text and static files requests
+- Test REST api using mocha, chai and supertest
+- Fetch data using extensive query system: page, limit, skip, genre, etc.
+- Create a dedicated router for every collection
+
+
+## Features REST-API
+
+### Games Sales
+
+Returns the total sales of a specified game
+
+```http
+  GET /api/sales/:game
+```
+
+| Parameter | Type     | Description                |
+| :-------- | :------- | :------------------------- |
+| `game` | `string` | Game Name (Minecraft, Dota, Sims)|
+
+### Specific Game Info
+
+Returns the details of a game to a specific console 
+
+```http
+  GET /api/games/:game/:platform
+```
+
+| Parameter | Type     | Description                |
+| :-------- | :------- | :------------------------- |
+| `game` | `string` | Game Name (Minecraft, Dota, Sims) |
+| `platform` | `string` | Platform Name (PC, PS4, X360) |
+
+### Reviews Info
+
+Returns the reviews of a specific game with the information of their review description and score
+
+```http
+  GET /api/reviews/:game
+```
+
+| Parameter | Type     | Description                |
+| :-------- | :------- | :------------------------- |
+| `game` | `string` | Game Name (Minecraft, Dota, Sims) |
+
+## Structure
+
+There are two directories in the __root__ of the project.
+
+* The Express server is in `server/`
+* The React app is in `client/`
+* The server responsd to API calls and serves the __built__ React app.
+
+There are 3 package.json files -- see what `scripts` they define.
+
+
+## Setup
+
+To install all the dependencies and build the React app run:
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/DmitriyKim01/game-review.git
-git branch -M main
-git push -uf origin main
+npm run build
 ```
 
-## Integrate with your tools
+## To run the app
 
-- [ ] [Set up project integrations](https://gitlab.com/DmitriyKim01/game-review/-/settings/integrations)
+### Just the client
 
-## Collaborate with your team
+If `game-review/package.json` has a `proxy` line, remove it. 
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+```
+cd client
+npm run dev
+```
 
-## Test and Deploy
+### Just the server
 
-Use the built-in continuous integration in GitLab.
+```
+cd server
+nodemon ./bin/www
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Client and Server
 
-***
+```
+cd client
+npm run build
+nodemon ./bin/www
+```
 
-# Editing this README
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## Screenshots
 
-## Suggestions for a good README
+### Home page
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+![GameReviewUI](./screenshots/welcome.png)
 
-## Name
-Choose a self-explaining name for your project.
+### Games Collection
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+![GameReviewUI](./screenshots/games.png)
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### Specific Game Chart 
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+![GameReviewUI](./screenshots/charts.png)
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Specific Game Reviews
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+![GameReviewUI](./screenshots/reviews.png)
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Dependencies/Attributions
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+We considered using the following libraries:
+| Bar Chart                                 | Star rating Chart                   | Pie Chart                                   |
+|-------------------------------------------|-------------------------------------|---------------------------------------------|
+| [Bar Chart Link](https://www.chartjs.org/docs/latest/) | [Star rating Chart Link](https://www.npmjs.com/package/react-star-ratings) |  [Pie Chart Link](https://recharts.org/en-US/)  | 
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## Licenses
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+- [MIT](https://www.mit.edu/\~amini/LICENSE.md)
+- [OpenDataCommons.org](https://opendatacommons.org/licenses/by/1-0/index.html)
+- [uiverse, gsperandio](https://uiverse.io/gsperandio/shaggy-kangaroo-12)
+- [uiverse, csemszepp](https://uiverse.io/csemszepp/tiny-firefox-14)
+- [uiverse, vinodjangi](https://uiverse.io/vinodjangid07/afraid-falcon-17)
+- [Software Developer Diaries](https://www.youtube.com/watch?v=CT-72lTXdPg)
+- [w3schools](https://www.w3schools.com/jsref/met_element_scrollintoview.asp)
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## Credits (Datasets)
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+- [Sunil Pateel](https://www.kaggle.com/sunilpateel)
+- [Asaniczka](https://www.kaggle.com/asaniczka)
+- [Video Game Sales](https://www.kaggle.com/datasets/asaniczka/video-game-sales-2024)
+- [MetaCritics Dataset](https://www.kaggle.com/datasets/sunilpateel/metacritic-game-reviews)
 
-## License
-For open source projects, say how it is licensed.
+## Authors
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- [@DmitriyKim01](https://gitlab.com/DmitriyKim01)
+- [@TonyDo11](https://gitlab.com/TonyDo11)
+- [@Uyen Dinh Michelle Banh](https://gitlab.com/DiscordMod)
+
