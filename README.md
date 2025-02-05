@@ -4,7 +4,6 @@
 Project Subject: Analysing the correlation between a game's review and its sales in multiple continents.
 
 
-[Demo](https://five20-project-do-kim-banh.onrender.com)
 
 ![GameReviewUI](./screenshots/welcome.png)
 
