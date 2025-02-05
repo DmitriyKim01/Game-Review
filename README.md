@@ -3,9 +3,13 @@
 
 Project Subject: Analysing the correlation between a game's review and its sales in multiple continents.
 
+
+[Demo](https://five20-project-do-kim-banh.onrender.com)
+
 ![GameReviewUI](./screenshots/welcome.png)
 
 Description: The app will initially display a welcome screen and allows users to search for a specific Game's details and reviews. It will be accompanied with a chart displaying their sales. The Reviews of the game will be shown below as it will be lazy loaded. 
+
 
 ## Missing Files
 
